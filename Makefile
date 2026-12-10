@@ -1,5 +1,5 @@
 ## change to your database address
-DATABASE=postgres://postgres:12345@localhost:5432/cinemanetwork?sslmode=disable
+DATABASE ?= postgres://postgres:12345@localhost:5432/hotel_booking?sslmode=disable
 
 dbu: ## Migrates the database to the latest version.
 	migrate -database="$(DATABASE)" -path=./migrations -lock-timeout=20  -verbose up

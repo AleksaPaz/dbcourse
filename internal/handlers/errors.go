@@ -10,7 +10,7 @@ func (app *Application) logError(err error) {
 	app.Logger.Error("Application error happenned", slog.Any("error", err))
 }
 
-// NOTE: it is okay to make separate structure for error response, 
+// NOTE: it is okay to make separate structure for error response,
 // but I decided not to :)
 func (app *Application) errorResponse(w http.ResponseWriter, r *http.Request,
 	status int, message interface{}) {
@@ -39,7 +39,7 @@ func (app *Application) methodNotAllowedResponse(w http.ResponseWriter, r *http.
 }
 
 func (app *Application) badRequestResponse(w http.ResponseWriter, r *http.Request, err *error) {
-	if err==nil {
+	if err == nil {
 		app.errorResponse(w, r, http.StatusBadRequest, "Bad request was recieved")
 	} else {
 		app.errorResponse(w, r, http.StatusBadRequest, (*err).Error())

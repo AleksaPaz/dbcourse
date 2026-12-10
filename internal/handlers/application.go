@@ -1,8 +1,9 @@
 package handlers
 
 import (
-	"hotel.booking.natali/internal/repository"
 	"log/slog"
+
+	"hotel.booking.natali/internal/repository"
 )
 
 const version = "1.0.0"
@@ -22,5 +23,5 @@ type Config struct {
 type Application struct {
 	Config     Config
 	Logger     *slog.Logger
-	Repository *repository.Repository
+	Repository repository.Repository
 }
